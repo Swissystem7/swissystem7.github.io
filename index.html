@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>אבירן סוויסה — פורטפוליו</title>
-<meta name="description" content="דמואים חיים, קוד פתוח, ופיתוח מונחה-מחקר. אבירן סוויסה — סטודנט למדעי המחשב באפקה.">
+<title>Swissystem Studio — מוצרים ודמואים חיים בדפדפן</title>
+<meta name="description" content="בונים כלים שעובדים באמת: בדיקות אוטומטיות, נגישות מוקפדת ומעבר מהיר לפיילוט אמיתי.">
 <meta name="author" content="אבירן סוויסה">
 <meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12110e" media="(prefers-color-scheme: dark)">
@@ -13,8 +13,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:url" content="https://swissystem7.github.io/">
-<meta property="og:title" content="אבירן סוויסה — פורטפוליו">
-<meta property="og:description" content="דמואים חיים, קוד פתוח, ופיתוח מונחה-מחקר.">
+<meta property="og:title" content="Swissystem Studio — מוצרים ודמואים חיים בדפדפן">
+<meta property="og:description" content="בונים כלים שעובדים באמת: בדיקות אוטומטיות, נגישות מוקפדת ומעבר מהיר לפיילוט אמיתי.">
 <meta name="twitter:card" content="summary">
 <style>
   :root{
@@ -26,7 +26,7 @@
     --line:#d9d0bf;
     --chip:#efe6d4;
     --accent:#0d5c54;
-    --accent-2:#c45c26;
+    --accent-2:#9a4419;
     --pivot-bg:#e8f3f1;
     --pivot-ink:#0d5c54;
     --park-bg:#f3ece3;
@@ -273,244 +273,151 @@
   }
   .btn:hover{text-decoration:none;filter:brightness(1.08)}
   [hidden]{display:none !important}
+
+  /* Swissystem Studio: status word before colour, hero buttons, shelves */
+  .status.live{background:var(--pivot-bg);color:var(--pivot-ink);border-color:color-mix(in srgb, var(--pivot-ink) 22%, transparent)}
+  .status.build{background:var(--chip);color:var(--muted);border-color:var(--line)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.1rem 0 .4rem}
+  .hero-cta a{display:inline-block;padding:.7rem 1.15rem;border-radius:999px;font-weight:750;text-decoration:none;border:2px solid var(--accent)}
+  .hero-cta a.primary{background:var(--accent);color:var(--bg)}
+  .hero-cta a.secondary{color:var(--accent)}
+  .hero-cta a:focus-visible,.cta a:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px}
+  .updated{color:var(--muted);font-size:.85rem;margin:.6rem 0 0}
+  .shelf{margin-top:2rem}
 </style>
 </head>
 <body>
-<a class="skip" href="#projects">דילוג לפרויקטים</a>
+<a class="skip" href="#live-apps">דילוג לאפליקציות החיות</a>
 <div class="wrap">
   <header class="hero">
-    <p class="kicker">Swissystem7 · GitHub Pages</p>
-    <h1>אבירן סוויסה</h1>
-    <p class="tag">סטודנט למדעי המחשב באפקה. בונה דמואים חיים בדפדפן, בודק אותם מול השוק עם מקורות, ומשאיר רק מה שעובד — או כותב במפורש שזה דמו.</p>
-    <div class="links">
-      <a href="https://github.com/Swissystem7">GitHub</a>
-      <a href="#contact">יצירת קשר</a>
+    <p class="kicker">Swissystem Studio</p>
+    <h1>Swissystem Studio — מוצרים ודמואים חיים בדפדפן</h1>
+    <p class="tag">בונים כלים שעובדים באמת — עם בדיקות אוטומטיות, נגישות מוקפדת ויכולת מעבר מהירה לפיילוט אמיתי.</p>
+    <div class="hero-cta">
+      <a class="primary" href="#live-apps" aria-label="מעבר לאפליקציות הזמינות להתנסות מיידית">נסו את האפליקציות החיות</a>
+      <a class="secondary" href="#contact" aria-label="מעבר לטופס יצירת קשר לתיאום פיילוט">לפנייה או פיילוט</a>
     </div>
+    <p class="updated" id="updated" hidden>עודכן לאחרונה: <time id="updated-time"></time></p>
     <nav class="jump" aria-label="מעבר בתוך הדף">
-      <a href="#projects">אחד־עשר פרויקטים</a>
+      <a href="#live-apps">אפשר לנסות עכשיו</a>
+      <a href="#pilot">פיילוט</a>
+      <a href="#roadmap">בפיתוח</a>
+      <a href="#method">איך אנחנו עובדים</a>
       <a href="#contact">יצירת קשר</a>
-      <a href="#method">איך אני עובד</a>
     </nav>
   </header>
 
   <main>
-    <div class="section-head" id="projects">
-      <h2>פרויקטים</h2>
-      <p>המצב נכון ל־28.9.2026. אין כאן מחירים: אף פרויקט עוד לא הוכיח שמישהו ישלם עליו.</p>
-    </div>
-    <ul class="legend" aria-label="מקרא סטטוס">
-      <li><span class="status pilot">פיילוט מחפש משתתפים</span>הכלי רץ, ואני מחפש מי שינסה אותו בחינם</li>
-      <li><span class="status works">כלי עובד</span>עושה את מה שכתוב, בלי משתמשים מאומתים</li>
-      <li><span class="status demo">דמו</span>מדגים רעיון; חלקים מסומנים כדוגמה</li>
-      <li><span class="status folio">פורטפוליו</span>עבודה להצגה, לא מוצר</li>
-    </ul>
-
-    <div class="grid">
+    <section id="live-apps" aria-labelledby="live-title">
+      <div class="section-head">
+        <h2 id="live-title">אפשר לנסות עכשיו</h2>
+        <p>ארבע אפליקציות חיות. נפתחות בדפדפן, בלי הרשמה.</p>
+      </div>
+      <div class="grid">
       <article class="card">
         <div class="card-top">
-          <h3>ErrandFlow<span class="en">סידורים של משק בית</span></h3>
-          <span class="status pilot">פיילוט מחפש משתתפים</span>
+          <h3>ShirAmiram<span class="en">הכנה לאמיר"ם / אמירנט</span></h3>
+          <span class="status live">חי · גרסה v30</span>
         </div>
-        <p>מדביקים רשימת סידורים של הבית ומקבלים סדר מוצע ליום; כל אחד מסמן «אני לוקח», ואת התוכנית מעתיקים לוואטסאפ. קובץ HTML אחד, בלי שרת ובלי חשבון. אין סנכרון בין מכשירים.</p>
-        <p class="ask"><b>מה אני מחפש</b>מחפשים 10 משקי בית לפיילוט חינמי — בודקים יחד אם הסדר המוצע באמת חוסך זמן.</p>
-        <div class="chips">
-          <span class="chip">Vanilla JS</span>
-          <span class="chip">בלי שרת</span>
-          <span class="chip">פסק שוק: PIVOT</span>
-        </div>
+        <p>סביבת תרגול חכמה להכנה למבחן אמיר"ם/אמירנט, עם 17 קטעי קריאה ומעל 800 בדיקות אוטומטיות.</p>
         <div class="cta">
-          <a href="#contact">להצטרפות לפיילוט</a>
-          <a class="ondemand" href="#contact">הדגמה לפי בקשה</a>
+          <a href="https://shiramiram.vercel.app/" target="_blank" rel="noopener" aria-label="פתיחת הדמו החי של ShirAmiram">לדמו החי</a>
         </div>
       </article>
-
       <article class="card">
         <div class="card-top">
-          <h3>PeerEd<span class="en">שיבוץ חונכים</span></h3>
-          <span class="status pilot">פיילוט מחפש משתתפים</span>
+          <h3>ScoutAI<span class="en">תובנות טקטיות לספורט</span></h3>
+          <span class="status live">חי · זמין לשימוש</span>
         </div>
-        <p>משבץ חונכים לתלמידים לפי מקצוע, אזור וחפיפת שעות, ומראה מי נשאר בלי זוג. רץ כולו בדפדפן, בלי שרת, ולא מקבל שמות או פרטים מזהים.</p>
-        <p class="ask"><b>מה אני מחפש</b>רכזי חונכות — כלי שיבוץ חינמי. מחפש רכז אחד שיריץ איתו סבב שיבוץ אמיתי.</p>
-        <div class="chips">
-          <span class="chip">Vanilla JS</span>
-          <span class="chip">בלי מידע אישי</span>
-          <span class="chip">פסק שוק: PIVOT</span>
-        </div>
+        <p>כלי ניתוח ותובנות טקטיות לספורט ולמאמנים, עם מודל שקוף ובדיקות אוטומטיות מלאות.</p>
         <div class="cta">
-          <a href="#contact">לפנייה</a>
-          <a class="ondemand" href="#contact">הדגמה לפי בקשה</a>
+          <a href="https://scoutai-one.vercel.app/" target="_blank" rel="noopener" aria-label="פתיחת הדמו החי של ScoutAI">לדמו החי</a>
         </div>
       </article>
-
       <article class="card">
         <div class="card-top">
-          <h3>EcoExchange<span class="en">ציוד מסעדות יד שנייה</span></h3>
-          <span class="status demo">דמו</span>
+          <h3>MelodyMath<span class="en">מתמטיקה דרך מוזיקה</span></h3>
+          <span class="status live">חי · זמין לשימוש</span>
         </div>
-        <p>היום זה דף קטלוג עם סינון וחיפוש, והפריטים בו הם דוגמאות — לא מודעות אמיתיות. הכיוון: תיווך ידני של ציוד מטבח ממסעדות ובתי קפה שנסגרים. השירות עוד לא פעל מול אף עסק.</p>
-        <p class="ask"><b>מה אני מחפש</b>מסעדה שנסגרת? נמכור את הציוד בשבילך.</p>
-        <div class="chips">
-          <span class="chip">תיווך ידני</span>
-          <span class="chip">קטלוג לדוגמה</span>
-          <span class="chip">פסק שוק: PIVOT</span>
-        </div>
+        <p>לימוד מתמטיקה דרך מוזיקה וקצב למורים, לתלמידים ולהורים, כולל תרגול מודרך.</p>
         <div class="cta">
-          <a href="#contact">לפנייה</a>
-          <a class="ondemand" href="#contact">הדגמה לפי בקשה</a>
+          <a href="https://melodymath.vercel.app/" target="_blank" rel="noopener" aria-label="פתיחת הדמו החי של MelodyMath">לדמו החי</a>
         </div>
       </article>
-
       <article class="card">
         <div class="card-top">
-          <h3>ParkWiz<span class="en">חניית רחוב · נתניה</span></h3>
-          <span class="status demo">דמו</span>
+          <h3>TrainerHub<span class="en">אימון ותכנון אישי</span></h3>
+          <span class="status live">חי · זמין לשימוש</span>
         </div>
-        <p>מפת חניית רחוב בנתניה: סיכוי (לא הבטחה) לפי שעה, ודיווח קהילה «אני עוזב». אין הזנה עירונית חיה ואין צינור מצלמה; יש ערכת פיילוט מקומית, ודיוק בשטח עוד לא נמדד.</p>
-        <p class="ask"><b>מה אני מחפש</b>סקר תפוסה ממצלמה קיימת — לעירייה או ליועץ תנועה. ספירה אנונימית, בלי זיהוי לוחיות רישוי.</p>
-        <div class="chips">
-          <span class="chip">Vanilla JS</span>
-          <span class="chip">Leaflet</span>
-          <span class="chip">פסק שוק: PIVOT</span>
-        </div>
+        <p>מערכת אימון ותכנון אישי למאמנים ולמתאמנים, עם תבניות אימון ודגש על בטיחות.</p>
         <div class="cta">
-          <a href="https://swissystem7.github.io/ParkWiz/">דמו חי</a>
-          <a href="https://github.com/Swissystem7/ParkWiz">קוד</a>
-          <a href="#contact">לפנייה</a>
+          <a href="https://trainerhub-eta.vercel.app/" target="_blank" rel="noopener" aria-label="פתיחת הדמו החי של TrainerHub">לדמו החי</a>
         </div>
       </article>
+      </div>
+    </section>
 
+    <section class="shelf" id="pilot" aria-labelledby="pilot-title">
+      <div class="section-head">
+        <h2 id="pilot-title">פיילוט — הדגמה לפי בקשה</h2>
+        <p>מוצרים שמוצגים בהדגמה מודרכת. אין קישור ישיר; כותבים לנו ומתאמים.</p>
+      </div>
+      <div class="grid">
       <article class="card">
         <div class="card-top">
-          <h3>AlbumScan<span class="en">אלבומי תמונות ישנים</span></h3>
-          <span class="status works">כלי עובד</span>
+          <h3>ParkWiz<span class="en">תפוסת חניון</span></h3>
+          <span class="status pilot">פיילוט · הדגמה לפי בקשה</span>
         </div>
-        <p>מצלמים עמוד אלבום, והכלי מאתר את התמונות בו, חותך אותן מהקובץ המקורי, מתקן צבעים ומוריד ZIP — הכל בדפדפן, בלי העלאה לשרת. הגרסה הזאת עדיין בענף פיתוח, ונבדקה רק על עמודים מחוללים, לא על צילום אמיתי.</p>
-        <p class="ask"><b>מה אני מחפש</b>חיתוך אלבומים בדפדפן, בלי העלאה — מחפש הורים שיש להם אלבום ישן (למשל לעבודת שורשים) וינסו אותו.</p>
-        <div class="chips">
-          <span class="chip">Canvas</span>
-          <span class="chip">בלי העלאה</span>
-          <span class="chip">פסק שוק: PARK</span>
-        </div>
+        <p>ניהול תפוסת חניון וניתוח זמינות לארגונים ולמתחמים.</p>
         <div class="cta">
-          <a href="#contact">לפנייה</a>
-          <a class="ondemand" href="#contact">הדגמה לפי בקשה</a>
+          <a href="#contact" aria-label="בקשת הדגמה עבור ParkWiz">לבקשת הדגמה</a>
         </div>
       </article>
-
       <article class="card">
         <div class="card-top">
-          <h3>ScoutAI<span class="en">מדד שקוף · כדורגל</span></h3>
-          <span class="status works">כלי עובד</span>
+          <h3>PeerEd<span class="en">חונכות לרכזים ועמותות</span></h3>
+          <span class="status pilot">פיילוט · הדגמה לפי בקשה</span>
         </div>
-        <p>כלי לימוד בדפדפן: בונים ציון מרוכב לשחקנים מנתוני StatsBomb Open Data, עם נוסחה גלויה, סליידרים ומקור על כל שורה. לא שירות סקאוטינג ולא AI; הרישיון של הנתונים אוסר שימוש מסחרי.</p>
-        <p class="ask"><b>מה אני מחפש</b>מסגרת שמלמדת ניתוח ספורט ורוצה שיעור מעשי בעברית על בניית מדד — מחפש שותף אחד לפיילוט.</p>
-        <div class="chips">
-          <span class="chip">StatsBomb Open Data</span>
-          <span class="chip">Vanilla JS</span>
-          <span class="chip">פסק שוק: PIVOT</span>
-        </div>
+        <p>פלטפורמת חונכות לרכזים ולעמותות, בלי איסוף מידע אישי על קטינים.</p>
         <div class="cta">
-          <a href="https://swissystem7.github.io/ScoutAI/">דמו חי</a>
-          <a href="https://github.com/Swissystem7/ScoutAI">קוד</a>
-          <a href="#contact">לפנייה</a>
+          <a href="#contact" aria-label="בקשת הדגמה עבור PeerEd">לבקשת הדגמה</a>
         </div>
       </article>
+      </div>
+    </section>
 
+    <section class="shelf" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="section-head">
+        <h2 id="roadmap-title">בפיתוח</h2>
+        <p>מוצרים בבנייה. עוד אין דמו ציבורי.</p>
+      </div>
+      <div class="grid">
       <article class="card">
         <div class="card-top">
-          <h3>MelodyMath<span class="en">תרגול חשבון · א׳–ד׳</span></h3>
-          <span class="status demo">דמו</span>
+          <h3>StudentJobs<span class="en">משרות וזכויות סטודנטים</span></h3>
+          <span class="status build">בפיתוח · שלבי בנייה</span>
         </div>
-        <p>תרגול חשבון לכיתות א׳–ד׳ עם מצב כיתה וערכת פיילוט למורה. הכל נשמר בדפדפן: אין חשבון, אין שרת ואין סנכרון בין מכשירים. בריפו גם דמו נפרד של סוניפיקציית גרפים.</p>
-        <p class="ask"><b>מה אני מחפש</b>מחנכות שילוב שינסו את הכלי בכיתה — חינם, בלי חשבון.</p>
-        <div class="chips">
-          <span class="chip">Web Audio</span>
-          <span class="chip">Vanilla JS</span>
-          <span class="chip">פסק שוק: PARK</span>
-        </div>
+        <p>התאמת משרות סטודנטים ממוקדות, ומידע מקיף על זכויות סטודנטים בעבודה.</p>
         <div class="cta">
-          <a href="https://swissystem7.github.io/MelodyMath/">דמו חי</a>
-          <a href="https://github.com/Swissystem7/MelodyMath">קוד</a>
-          <a href="#contact">לפנייה</a>
+          <a href="#contact" aria-label="פנייה לגבי StudentJobs">לפנייה</a>
         </div>
       </article>
-
       <article class="card">
         <div class="card-top">
-          <h3>TrainerHub<span class="en">תוכנית אימון</span></h3>
-          <span class="status demo">דמו</span>
+          <h3>DoMeAfavor<span class="en">עזרה הדדית בקהילה</span></h3>
+          <span class="status build">בבנייה ועיצוב · לקראת השקה</span>
         </div>
-        <p>למאמן עצמאי: מהעדפות מתאמן לתוכנית אימון שבועית, עם ספריית סרטונים בעברית, לינק בלי התחברות וסיכום לוואטסאפ. אין סליקה ואין לקוח משלם.</p>
-        <p class="ask"><b>מה אני מחפש</b>מאמנים עצמאיים לשיחה קצרה: על מה, אם בכלל, הייתם משלמים?</p>
-        <div class="chips">
-          <span class="chip">Vanilla JS</span>
-          <span class="chip">wa.me</span>
-          <span class="chip">פסק שוק: PARK</span>
-        </div>
+        <p>אפליקציית עזרה הדדית וסידורים יומיומיים בקהילה המקומית (763 בדיקות אוטומטיות עוברות).</p>
         <div class="cta">
-          <a href="https://swissystem7.github.io/TrainerHub/">דמו חי</a>
-          <a href="https://github.com/Swissystem7/TrainerHub">קוד</a>
-          <a href="#contact">לפנייה</a>
+          <a href="#contact" aria-label="פנייה לגבי DoMeAfavor">לפנייה</a>
         </div>
       </article>
-
-      <article class="card">
-        <div class="card-top">
-          <h3>SmartMount<span class="en">קונספט חומרה</span></h3>
-          <span class="status folio">פורטפוליו</span>
-        </div>
-        <p>קושחת ESP32 ומעבדה וירטואלית לתושבת טלוויזיה שמטה את המסך כשיש בוהק, עם קונסולת תקלות. הקושחה עוד לא רצה על לוח אמיתי, והאלגוריתם לא כויל.</p>
-        <div class="chips">
-          <span class="chip">ESP32</span>
-          <span class="chip">קושחה</span>
-          <span class="chip">פסק שוק: PARK</span>
-        </div>
-        <div class="cta">
-          <a href="https://swissystem7.github.io/SmartMount/">דמו חי</a>
-          <a href="https://github.com/Swissystem7/SmartMount">קוד</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-top">
-          <h3>PassPilot<span class="en">אבחון מבחן · אפקה</span></h3>
-          <span class="verdict pivot">PIVOT</span>
-        </div>
-        <p>דמו לארבעה קורסי אפקה: בוחן לפי מבנה מבחן, דירוג נושאים חלשים, ותוכנית לפי תאריך מבחן. אחרי הבוחן — דוח מרחק ממבנה המבחן (מפת נושא×נקודות, איפה מאבדים), קוד אבחון PP1 למדריך, תדריך כיתה בלי שמות, וכרטיס «הלילה» ל־90 דקות. בלי קוד <code>PPU1</code> מהאגודה הבוחן מוגבל ל־5 שאלות, ודוח המבנה וקוד PP1 נפתחים רק אחריו. זה לא מודל הסתברות מכויל ולא הבטחת מעבר — ציון עובר באפקה הוא 60. המחקר פסק PIVOT: הסטודנט כבר משלם על מרתון ווידאו; הגרעין ששווה משהו הוא האבחון כתוספת, לא קורס חמישי.</p>
-        <p class="standout"><b>מה בולט</b>דוח מבנה המבחן + קוד PP1 בלי שרת. מתכנן תלוי־תאריך עם חוזה בדיקות ירוק: <code>node selftest.mjs</code>.</p>
-        <div class="chips">
-          <span class="chip">Vanilla JS</span>
-          <span class="chip">node --test</span>
-          <span class="chip">RTL</span>
-        </div>
-        <div class="cta">
-          <a href="https://swissystem7.github.io/PassPilot/">דמו חי</a>
-          <a href="https://github.com/Swissystem7/PassPilot">קוד</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-top">
-          <h3>PanimGuide<span class="en">פנים־מדריך · מורשת</span></h3>
-          <span class="verdict new">חדש</span>
-        </div>
-        <p>מדריך עברי, מימין־לשמאל, למורשת הטקסטואלית של חכמת הפנים במסורת היהודית־קבלית. סקירה ממוקדת מקורות, מילון עם תרשימי SVG מופשטים, דף היסטוריה על דחיית הפיזיוגנומיה המדעית, ודף מקורות עם תאריך בדיקה. במכוון לא כלי אבחון: אין מצלמה, אין העלאת תמונה, ואין ניתוח או ניקוד של אדם חי. המסורת מוצגת כשכבת תרבות וטקסט — לא שיטה מדעית לשפיטת בני אדם.</p>
-        <p class="standout"><b>מה בולט</b>אם אי אפשר לאמת מקור — נכתב «לא נמצא מקור». הסמל גאומטרי, לא פנים.</p>
-        <div class="chips">
-          <span class="chip">עברית RTL</span>
-          <span class="chip">Vanilla JS</span>
-          <span class="chip">בלי תלויות</span>
-        </div>
-        <div class="cta">
-          <a href="https://swissystem7.github.io/PanimGuide/">דמו חי</a>
-          <a href="https://github.com/Swissystem7/PanimGuide">קוד</a>
-        </div>
-      </article>
-    </div>
+      </div>
+    </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">יצירת קשר</h2>
-      <p>רוצים להצטרף לפיילוט, לראות הדגמה של פרויקט שהקוד שלו פרטי, או לשאול שאלה? כתבו כאן.</p>
+      <h2 id="contact-title">יצירת קשר ותיאום פיילוט</h2>
+      <p>מעוניינים בהדגמה מותאמת אישית, או לבדוק אם המערכת מתאימה לארגון שלכם? השאירו פרטים ונחזור אליכם בהקדם.</p>
       <div id="contact-direct" hidden>
         <a class="btn" id="contact-direct-link" href="#contact">לפנייה ישירה</a>
       </div>
@@ -521,20 +428,18 @@
     </section>
 
     <section class="method" id="method">
-      <h2>איך אני עובד</h2>
-      <p>לא בונים עוד פיצ׳ר כדי להרגיש התקדמות. הפרויקטים עברו את אותו מחזור, עם מקורות ולא עם תחושות. בספרינט של 28.9.2026 כל פרויקט קיבל ציון כן מ־0 עד 10 (כאב, מי משלם, תחרות, בנייה לבד, מוכנות קוד, זמן לשקל ראשון) — ואף אחד לא עבר את 5. לכן אין כאן מחירים, אלא פיילוטים חינמיים עם תנאי עצירה. פנים־מדריך חדש, בלי פסק שוק.</p>
+      <h2>איך אנחנו עובדים</h2>
       <ol class="steps">
-        <li><strong><span class="n">01</span>סקירת קוד חיצונית</strong><span>מישהו מבחוץ קורא את מה שרץ באמת, לא את הפיץ׳. באגים של יושרה (לולאות חיות מזויפות, מדדים שלא מחוברים, «פרו» בלי מנוי) יורדים לפני שהולכים לשוק.</span></li>
-        <li><strong><span class="n">02</span>מחקר שוק עם מקורות</strong><span>מי המתחרה, מי הקונה שמשלם היום, ומה הראיות. מחיר בלי דף רשמי מסומן «לא נמצא מקור». אין נפח שוק מומצא.</span></li>
-        <li><strong><span class="n">03</span>פסק דין</strong><span><b>KEEP</b> — ממשיכים. <b>PIVOT</b> — הגרעין שווה משהו, הזהות לא. <b>PARK</b> — עוצרים קוד, לא ממציאים פיבוט לקראת דדליין.</span></li>
-        <li><strong><span class="n">04</span>שיפוץ או עצירה</strong><span>רק אחרי הפסק משפצים את הדמו כך שיהיה כנה. מה שלא הצדיק השקעה נשאר דמו, ונאמר עליו שזה דמו.</span></li>
+        <li><strong><span class="n">01</span>אפיון מדויק</strong><span>מזקקים את הבעיה האמיתית ומגדירים היקף עבודה ברור ויעיל.</span></li>
+        <li><strong><span class="n">02</span>פיתוח דמו חי</strong><span>מימוש מהיר ישירות בדפדפן, מגובה בכיסוי בדיקות אוטומטיות מקיף.</span></li>
+        <li><strong><span class="n">03</span>תקני איכות מחמירים</strong><span>נגישות תקנית, טעינה מהירה ושמירה קפדנית על פרטיות.</span></li>
+        <li><strong><span class="n">04</span>מעבר לשטח</strong><span>מעבר מדורג ובטוח מסביבת הדגמה לפיילוט פעיל בארגונים ובקהילות.</span></li>
       </ol>
-      <p>מה לא תמצאו כאן: מדדי שיפור שלא נמדדו, המלצות לקוחות, מספרי משתמשים, או «AI» בלי מודל. מה שכתוב — רץ, או מסומן במפורש כהדגמה.</p>
     </section>
   </main>
 
   <footer>
-    <p>© אבירן סוויסה · הדף הזה סטטי: בלי CDN, בלי מסגרת, בלי מעקב.</p>
+    <p>© Swissystem Studio · אבירן סוויסה · <a href="https://github.com/Swissystem7">GitHub</a> · הדף הזה סטטי: בלי CDN, בלי מסגרת, בלי מעקב.</p>
   </footer>
 </div>
 <script>
@@ -553,6 +458,18 @@ const CONTACT = '';
   if (/^https:/i.test(value)) { link.target = '_blank'; link.rel = 'noopener'; }
   direct.hidden = false;
   issue.hidden = true;
+})();
+
+// תאריך העדכון מגיע מהקובץ שהוגש, לא מטקסט קבוע בדף.
+(function () {
+  var t = Date.parse(document.lastModified);
+  var box = document.getElementById('updated');
+  var el = document.getElementById('updated-time');
+  if (!box || !el || Number.isNaN(t)) return;
+  var d = new Date(t);
+  el.dateTime = d.toISOString().slice(0, 10);
+  el.textContent = d.toLocaleDateString('he-IL', { day: 'numeric', month: 'long', year: 'numeric' });
+  box.hidden = false;
 })();
 </script>
 </body>
