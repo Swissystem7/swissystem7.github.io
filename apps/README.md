@@ -29,7 +29,7 @@
 
 | אפליקציה | packageName | הרשומה בקונפיג | מצב |
 |---|---|---|---|
-| TrainerHub | `com.swissystem7.trainerhub` | `apps[0].sha256Fingerprint` | ממתינה — אין AAB/Play App Signing עדיין |
+| TrainerHub | `com.swissystem.trainerhub` | `apps[0].sha256Fingerprint` | ממתינה — אין AAB/Play App Signing עדיין |
 | MelodyMath | `com.swissystem.melodymath` | `apps[1].sha256Fingerprint` | ממתינה — יש AAB חתום מקומית; הטביעה שתיכנס היא של Play App Signing אחרי ההפעלה ב־Console, לא של ה־keystore המקומי (alias ‏`melodymath`) |
 
 שם החבילה של MelodyMath נקבע מהקוד שלו: `android/twa-manifest.json` בריפו MelodyMath, שדה `packageId`.
