@@ -22,7 +22,7 @@ test('no live assetlinks.json is committed while fingerprints are missing', () =
   const cfg = JSON.parse(fs.readFileSync(path.join(root, 'apps', 'assetlinks.config.json'), 'utf8'));
   const th = cfg.apps.find((a) => a.app === 'trainerhub');
   assert.ok(th, 'trainerhub entry must exist in the config');
-  assert.equal(th.packageName, 'com.swissystem7.trainerhub');
+  assert.equal(th.packageName, 'com.swissystem.trainerhub');
   assert.equal(th.sha256Fingerprint, '', 'fingerprint stays empty until the real one exists');
 });
 
@@ -63,7 +63,7 @@ test('an entry with an empty fingerprint is pending: excluded, never emitted', (
 test('the shipped config holds exactly the decided apps, all pending, and builds zero statements', () => {
   const cfg = JSON.parse(fs.readFileSync(path.join(root, 'apps', 'assetlinks.config.json'), 'utf8'));
   assert.deepEqual(cfg.apps.map((a) => [a.app, a.packageName]), [
-    ['trainerhub', 'com.swissystem7.trainerhub'],
+    ['trainerhub', 'com.swissystem.trainerhub'],
     ['melodymath', 'com.swissystem.melodymath']
   ]);
   // The config itself is valid — it parses and validates; what keeps the
