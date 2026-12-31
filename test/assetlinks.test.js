@@ -65,15 +65,16 @@ test('the shipped config holds exactly the decided apps, all pending, and builds
   assert.deepEqual(cfg.apps.map((a) => [a.app, a.packageName]), [
     ['trainerhub', 'com.swissystem.trainerhub'],
     ['melodymath', 'com.swissystem.melodymath'],
-    ['shiramiram', 'com.swissystem.shiramiram']
+    ['shiramiram', 'com.swissystem.shiramiram'],
+    ['scoutai', 'com.swissystem.scoutai']
   ]);
   // The config itself is valid — it parses and validates; what keeps the
-  // gate red is only that no real fingerprint exists yet. Note:
-  // shiramiram's package name is PROPOSED (owner convention), not yet
-  // approved — see the ShirAmiram PR that added its twa-manifest.
+  // gate red is only that no real fingerprint exists yet. All four
+  // package names are approved by the owner (the shiramiram and scoutai
+  // names were approved on 2026-12-31).
   const { statements, pending } = buildStatements(cfg.apps);
   assert.deepEqual(statements, []);
-  assert.deepEqual(pending, ['trainerhub', 'melodymath', 'shiramiram']);
+  assert.deepEqual(pending, ['trainerhub', 'melodymath', 'shiramiram', 'scoutai']);
 });
 
 test('env source: ASSETLINKS_APPS_JSON overrides the config file', () => {
