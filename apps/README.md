@@ -14,12 +14,25 @@
 - רשומה עם `sha256Fingerprint` ריק היא **pending**: האפליקציה הוחלטה (יש שם חבילה) אבל הטביעה עוד לא קיימת. המחולל מדווח עליה בשם ויוצא בקוד 1; בדיקת ה־GATE ב־`test/assetlinks.test.js` נשארת אדומה עד שכל הרשומות מושלמות והקובץ נוצר. זה בכוונה — האדום הוא האות שהקישור עדיין לא חי.
 - רשומה פגומה (פורמט טביעה שגוי, שם חבילה שגוי, שם חבילה כפול) היא שגיאה קשה: המחולל לא כותב כלום.
 
-## להוסיף אפליקציה
+## להוסיף אפליקציה (שנייה, שלישית, ...)
 
-1. מוסיפים רשומה ב־`apps/assetlinks.config.json` (שם חבילה מיד; טביעה כשתהיה).
+אותו נוהל לכל אפליקציה נוספת — הקובץ בשורש הוא אחד, והרשומות מצטברות:
+
+1. מוסיפים רשומה ב־`apps/assetlinks.config.json`: ‏`app` (שם קצר), `packageName` (ה־applicationId מתוך אריזת האפליקציה עצמה — לא מנחשים), `sha256Fingerprint` ריק עד שהטביעה האמיתית קיימת.
 2. `npm run build:assetlinks`
-3. `npm test` — ה־GATE ירוק רק כשהטביעה אמיתית והקובץ חודש.
+3. `npm test` — ה־GATE ירוק רק כשכל הטביעות אמיתיות והקובץ חודש.
 4. עושים commit לשני הקבצים (הקונפיג + הפלט) יחד.
+
+## איפה בדיוק נכנסת כל טביעה
+
+לכל אפליקציה מפתח חתימה **משלה** ב־Play, ולכן טביעה **משלה** — אין טביעה משותפת. המקור הוא תמיד אותו מקום ב־Play Console של אותה אפליקציה: ‏Release ← Setup ← App integrity ← ‏"Play app signing" ← ‏SHA-256 certificate fingerprint. (אם Play App Signing כבוי לאפליקציה מסוימת — הטביעה היא של ה־keystore המקומי שלה, מ־`keytool -list -v`.)
+
+| אפליקציה | packageName | הרשומה בקונפיג | מצב |
+|---|---|---|---|
+| TrainerHub | `com.swissystem7.trainerhub` | `apps[0].sha256Fingerprint` | ממתינה — אין AAB/Play App Signing עדיין |
+| MelodyMath | `com.swissystem.melodymath` | `apps[1].sha256Fingerprint` | ממתינה — יש AAB חתום מקומית; הטביעה שתיכנס היא של Play App Signing אחרי ההפעלה ב־Console, לא של ה־keystore המקומי (alias ‏`melodymath`) |
+
+שם החבילה של MelodyMath נקבע מהקוד שלו: `android/twa-manifest.json` בריפו MelodyMath, שדה `packageId`.
 
 ## הגשה
 
