@@ -64,13 +64,14 @@ test('the shipped config holds exactly the decided apps, all pending, and builds
   const cfg = JSON.parse(fs.readFileSync(path.join(root, 'apps', 'assetlinks.config.json'), 'utf8'));
   assert.deepEqual(cfg.apps.map((a) => [a.app, a.packageName]), [
     ['trainerhub', 'com.swissystem.trainerhub'],
-    ['melodymath', 'com.swissystem.melodymath']
+    ['melodymath', 'com.swissystem.melodymath'],
+    ['scoutai', 'com.swissystem.scoutai']
   ]);
   // The config itself is valid — it parses and validates; what keeps the
   // gate red is only that no real fingerprint exists yet.
   const { statements, pending } = buildStatements(cfg.apps);
   assert.deepEqual(statements, []);
-  assert.deepEqual(pending, ['trainerhub', 'melodymath']);
+  assert.deepEqual(pending, ['trainerhub', 'melodymath', 'scoutai']);
 });
 
 test('env source: ASSETLINKS_APPS_JSON overrides the config file', () => {
