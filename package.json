@@ -1,1 +1,10 @@
-{"description":"Root site for swissystem7.github.io — hosts the domain-wide Digital Asset Links file for all apps under this domain.","name":"swissystem7-github-io","private":true,"scripts":{"build:assetlinks":"node tools/build-assetlinks.js","test":"node --test test/*.js"}}
+{
+  "description": "Root site for swissystem7.github.io \u2014 hosts the domain-wide Digital Asset Links file for all apps under this domain.",
+  "name": "swissystem7-github-io",
+  "private": true,
+  "scripts": {
+    "build:assetlinks": "node tools/build-assetlinks.js",
+    "test": "node --test test/*.js",
+    "preflight": "node tools/play-preflight.js"
+  }
+}
