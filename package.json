@@ -5,6 +5,7 @@
   "scripts": {
     "build:assetlinks": "node tools/build-assetlinks.js",
     "test": "node --test test/*.js",
-    "preflight": "node tools/play-preflight.js"
+    "preflight": "node tools/play-preflight.js",
+    "set-fingerprint": "node tools/set-fingerprint.js"
   }
 }
