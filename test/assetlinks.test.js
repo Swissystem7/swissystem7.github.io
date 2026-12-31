@@ -66,15 +66,17 @@ test('the shipped config holds exactly the decided apps, all pending, and builds
     ['trainerhub', 'com.swissystem.trainerhub'],
     ['melodymath', 'com.swissystem.melodymath'],
     ['shiramiram', 'com.swissystem.shiramiram'],
-    ['scoutai', 'com.swissystem.scoutai']
+    ['scoutai', 'com.swissystem.scoutai'],
+    ['parkwiz', 'com.swissystem.parkwiz']
   ]);
   // The config itself is valid — it parses and validates; what keeps the
-  // gate red is only that no real fingerprint exists yet. All four
-  // package names are approved by the owner (the shiramiram and scoutai
-  // names were approved on 2026-12-31).
+  // gate red is only that no real fingerprint exists yet. All five
+  // package names are the owner's (the shiramiram and scoutai names were
+  // approved on 2026-12-31; parkwiz follows the same com.swissystem.*
+  // convention, proposed in his wave-2 instruction that day).
   const { statements, pending } = buildStatements(cfg.apps);
   assert.deepEqual(statements, []);
-  assert.deepEqual(pending, ['trainerhub', 'melodymath', 'shiramiram', 'scoutai']);
+  assert.deepEqual(pending, ['trainerhub', 'melodymath', 'shiramiram', 'scoutai', 'parkwiz']);
 });
 
 test('env source: ASSETLINKS_APPS_JSON overrides the config file', () => {

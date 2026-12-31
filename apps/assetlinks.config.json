@@ -1,1 +1,30 @@
-{"_note":"One entry per Android app served from this domain. packageName + sha256Fingerprint (the Play app-signing key, colon-separated hex). An empty sha256Fingerprint means PENDING: the app is decided but its real fingerprint does not exist yet — the generator excludes it from the served file and the gate test stays red until the real value is pasted here. Never invent a fingerprint.","apps":[{"app":"trainerhub","packageName":"com.swissystem.trainerhub","sha256Fingerprint":""},{"app":"melodymath","packageName":"com.swissystem.melodymath","sha256Fingerprint":""},{"app":"shiramiram","packageName":"com.swissystem.shiramiram","sha256Fingerprint":""},{"app":"scoutai","packageName":"com.swissystem.scoutai","sha256Fingerprint":""}]}
+{
+  "_note": "One entry per Android app served from this domain. packageName + sha256Fingerprint (the Play app-signing key, colon-separated hex). An empty sha256Fingerprint means PENDING: the app is decided but its real fingerprint does not exist yet — the generator excludes it from the served file and the gate test stays red until the real value is pasted here. Never invent a fingerprint.",
+  "apps": [
+    {
+      "app": "trainerhub",
+      "packageName": "com.swissystem.trainerhub",
+      "sha256Fingerprint": ""
+    },
+    {
+      "app": "melodymath",
+      "packageName": "com.swissystem.melodymath",
+      "sha256Fingerprint": ""
+    },
+    {
+      "app": "shiramiram",
+      "packageName": "com.swissystem.shiramiram",
+      "sha256Fingerprint": ""
+    },
+    {
+      "app": "scoutai",
+      "packageName": "com.swissystem.scoutai",
+      "sha256Fingerprint": ""
+    },
+    {
+      "app": "parkwiz",
+      "packageName": "com.swissystem.parkwiz",
+      "sha256Fingerprint": ""
+    }
+  ]
+}
