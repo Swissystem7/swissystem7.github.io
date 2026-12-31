@@ -104,5 +104,5 @@ test('an app missing from the config fails even if its manifest is fine', async 
 
 test('the shipped manifest table covers exactly the four known apps', () => {
   const { MANIFEST_URLS } = require('../tools/play-preflight.js');
-  assert.deepEqual(Object.keys(MANIFEST_URLS).sort(), ['melodymath', 'scoutai', 'shiramiram', 'trainerhub']);
+  assert.deepEqual(Object.keys(MANIFEST_URLS).sort(), ['melodymath', 'parkwiz', 'scoutai', 'shiramiram', 'trainerhub']);
 });

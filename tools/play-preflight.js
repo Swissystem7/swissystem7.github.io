@@ -25,7 +25,8 @@ const MANIFEST_URLS = {
   trainerhub: 'https://swissystem7.github.io/TrainerHub/twa-manifest.json',
   melodymath: 'https://swissystem7.github.io/MelodyMath/android/twa-manifest.json',
   shiramiram: 'https://swissystem7.github.io/ShirAmiram/twa-manifest.json',
-  scoutai: 'https://swissystem7.github.io/ScoutAI/android/twa-manifest.json'
+  scoutai: 'https://swissystem7.github.io/ScoutAI/android/twa-manifest.json',
+  parkwiz: 'https://swissystem7.github.io/ParkWiz/twa-manifest.json'
 };
 
 function pngSize(buf) {
