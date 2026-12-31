@@ -60,6 +60,19 @@ test('an entry with an empty fingerprint is pending: excluded, never emitted', (
   assert.equal(statements[0].target.package_name, 'com.example.ready');
 });
 
+test('the shipped config holds exactly the decided apps, all pending, and builds zero statements', () => {
+  const cfg = JSON.parse(fs.readFileSync(path.join(root, 'apps', 'assetlinks.config.json'), 'utf8'));
+  assert.deepEqual(cfg.apps.map((a) => [a.app, a.packageName]), [
+    ['trainerhub', 'com.swissystem7.trainerhub'],
+    ['melodymath', 'com.swissystem.melodymath']
+  ]);
+  // The config itself is valid — it parses and validates; what keeps the
+  // gate red is only that no real fingerprint exists yet.
+  const { statements, pending } = buildStatements(cfg.apps);
+  assert.deepEqual(statements, []);
+  assert.deepEqual(pending, ['trainerhub', 'melodymath']);
+});
+
 test('env source: ASSETLINKS_APPS_JSON overrides the config file', () => {
   const apps = loadApps({ ASSETLINKS_APPS_JSON: JSON.stringify([{ app: 'e', packageName: 'com.example.e', sha256Fingerprint: FP_A }]) });
   assert.equal(apps.length, 1);
