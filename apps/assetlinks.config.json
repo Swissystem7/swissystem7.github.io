@@ -1,30 +1,70 @@
 {
-  "_note": "One entry per Android app served from this domain. packageName + sha256Fingerprint (the Play app-signing key, colon-separated hex). An empty sha256Fingerprint means PENDING: the app is decided but its real fingerprint does not exist yet — the generator excludes it from the served file and the gate test stays red until the real value is pasted here. Never invent a fingerprint.",
+  "_note": "One entry per Android app served from this domain. packageName + sha256Fingerprint (the Play app-signing key, colon-separated hex). An empty sha256Fingerprint means PENDING: the app is decided but its real fingerprint does not exist yet — the generator excludes it from the served file. Never invent a fingerprint. Synced 2027-01-02 with the live .well-known/assetlinks.json: the twelve live packages carry the shared upload-key fingerprint exactly as served; parkwiz is decided (its package is fixed in its own twa-manifest) and stays pending until its first upload produces the real value.",
   "apps": [
     {
-      "app": "trainerhub",
-      "packageName": "com.swissystem.trainerhub",
-      "sha256Fingerprint": ""
+      "app": "albumscan",
+      "packageName": "com.swissystem.albumscan",
+      "sha256Fingerprint": "95:A9:71:14:02:D4:2E:26:7C:CD:DF:54:0E:4C:19:08:87:E4:04:D0:EC:5B:75:36:7B:4D:02:3E:92:D5:E3:CB"
+    },
+    {
+      "app": "concertboard",
+      "packageName": "com.swissystem.concertboard",
+      "sha256Fingerprint": "95:A9:71:14:02:D4:2E:26:7C:CD:DF:54:0E:4C:19:08:87:E4:04:D0:EC:5B:75:36:7B:4D:02:3E:92:D5:E3:CB"
+    },
+    {
+      "app": "ecoexchange",
+      "packageName": "com.swissystem.ecoexchange",
+      "sha256Fingerprint": "95:A9:71:14:02:D4:2E:26:7C:CD:DF:54:0E:4C:19:08:87:E4:04:D0:EC:5B:75:36:7B:4D:02:3E:92:D5:E3:CB"
+    },
+    {
+      "app": "kinectlearn",
+      "packageName": "com.swissystem.kinectlearn",
+      "sha256Fingerprint": "95:A9:71:14:02:D4:2E:26:7C:CD:DF:54:0E:4C:19:08:87:E4:04:D0:EC:5B:75:36:7B:4D:02:3E:92:D5:E3:CB"
     },
     {
       "app": "melodymath",
       "packageName": "com.swissystem.melodymath",
-      "sha256Fingerprint": ""
-    },
-    {
-      "app": "shiramiram",
-      "packageName": "com.swissystem.shiramiram",
-      "sha256Fingerprint": ""
-    },
-    {
-      "app": "scoutai",
-      "packageName": "com.swissystem.scoutai",
-      "sha256Fingerprint": ""
+      "sha256Fingerprint": "95:A9:71:14:02:D4:2E:26:7C:CD:DF:54:0E:4C:19:08:87:E4:04:D0:EC:5B:75:36:7B:4D:02:3E:92:D5:E3:CB"
     },
     {
       "app": "parkwiz",
       "packageName": "com.swissystem.parkwiz",
       "sha256Fingerprint": ""
+    },
+    {
+      "app": "partymatcher",
+      "packageName": "com.swissystem.partymatcher",
+      "sha256Fingerprint": "95:A9:71:14:02:D4:2E:26:7C:CD:DF:54:0E:4C:19:08:87:E4:04:D0:EC:5B:75:36:7B:4D:02:3E:92:D5:E3:CB"
+    },
+    {
+      "app": "peered",
+      "packageName": "com.swissystem.peered",
+      "sha256Fingerprint": "95:A9:71:14:02:D4:2E:26:7C:CD:DF:54:0E:4C:19:08:87:E4:04:D0:EC:5B:75:36:7B:4D:02:3E:92:D5:E3:CB"
+    },
+    {
+      "app": "reservistgapguide",
+      "packageName": "com.swissystem.reservistgapguide",
+      "sha256Fingerprint": "95:A9:71:14:02:D4:2E:26:7C:CD:DF:54:0E:4C:19:08:87:E4:04:D0:EC:5B:75:36:7B:4D:02:3E:92:D5:E3:CB"
+    },
+    {
+      "app": "scoutai",
+      "packageName": "com.swissystem.scoutai",
+      "sha256Fingerprint": "95:A9:71:14:02:D4:2E:26:7C:CD:DF:54:0E:4C:19:08:87:E4:04:D0:EC:5B:75:36:7B:4D:02:3E:92:D5:E3:CB"
+    },
+    {
+      "app": "shiramiram",
+      "packageName": "com.swissystem.shiramiram",
+      "sha256Fingerprint": "95:A9:71:14:02:D4:2E:26:7C:CD:DF:54:0E:4C:19:08:87:E4:04:D0:EC:5B:75:36:7B:4D:02:3E:92:D5:E3:CB"
+    },
+    {
+      "app": "studentjobs",
+      "packageName": "com.swissystem.studentjobs",
+      "sha256Fingerprint": "95:A9:71:14:02:D4:2E:26:7C:CD:DF:54:0E:4C:19:08:87:E4:04:D0:EC:5B:75:36:7B:4D:02:3E:92:D5:E3:CB"
+    },
+    {
+      "app": "trainerhub",
+      "packageName": "com.swissystem.trainerhub",
+      "sha256Fingerprint": "95:A9:71:14:02:D4:2E:26:7C:CD:DF:54:0E:4C:19:08:87:E4:04:D0:EC:5B:75:36:7B:4D:02:3E:92:D5:E3:CB"
     }
   ]
 }
