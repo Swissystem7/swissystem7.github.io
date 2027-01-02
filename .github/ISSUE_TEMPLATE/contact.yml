@@ -17,26 +17,23 @@ body:
   - type: dropdown
     id: project
     attributes:
-      label: איזה פרויקט
+      label: פרויקט או תחום עניין
       options:
-        - ErrandFlow — פיילוט למשקי בית
-        - PeerEd — שיבוץ חונכים לרכזים
-        - EcoExchange — מכירת ציוד ממסעדה שנסגרת
-        - ParkWiz — סקר תפוסה ממצלמה קיימת
-        - AlbumScan — חיתוך אלבומים בדפדפן
+        - ShirAmiram — הכנה לאמיר״ם
         - ScoutAI — כלי לימוד / פיילוט
         - MelodyMath — ניסוי בכיתה
-        - TrainerHub — שיחה עם מאמן
-        - SmartMount
-        - PassPilot
-        - PanimGuide
+        - TrainerHub — מאמנים ומתאמנים
+        - ParkWiz — בקשת הדגמה לארגון
+        - PeerEd — בקשת הדגמה לרכזים
+        - StudentJobs
+        - DoMeAfavor
         - אחר / כללי
     validations:
       required: true
   - type: textarea
     id: need
     attributes:
-      label: מה צריך
-      description: מה תרצו — להצטרף לפיילוט, לראות הדגמה, לשאול משהו? בלי פרטים אישיים.
+      label: מהות הפנייה
+      description: תיאום פיילוט, בקשת הדגמה מודרכת או שאלה כללית. בלי פרטים אישיים.
     validations:
       required: true
