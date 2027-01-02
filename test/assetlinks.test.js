@@ -13,17 +13,28 @@ const { buildStatements, loadApps } = require('../tools/build-assetlinks.js');
 const FP_A = '00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF';
 const FP_B = 'FF:EE:DD:CC:BB:AA:99:88:77:66:55:44:33:22:11:00:FF:EE:DD:CC:BB:AA:99:88:77:66:55:44:33:22:11:00';
 
-test('no live assetlinks.json is committed while fingerprints are missing', () => {
+test('the committed assetlinks.json carries no invented or empty fingerprint', () => {
   // Owner's rule: the public portfolio master must not carry an
-  // assetlinks.json with an invented or empty value. Until the first
-  // real fingerprint exists, the correct live state is 404 — no file.
+  // assetlinks.json with an invented or empty value. Real fingerprints
+  // exist now (the config was synced with the served file on
+  // 2027-01-02), so the file is committed — and every value in it must
+  // be a real, non-empty fingerprint that the config itself holds.
   const p = path.join(root, '.well-known', 'assetlinks.json');
-  assert.equal(fs.existsSync(p), false);
+  assert.equal(fs.existsSync(p), true, 'real fingerprints exist — the generated file must be committed');
   const cfg = JSON.parse(fs.readFileSync(path.join(root, 'apps', 'assetlinks.config.json'), 'utf8'));
+  const byPackage = new Map(cfg.apps.map((a) => [a.packageName, a.sha256Fingerprint]));
+  const served = JSON.parse(fs.readFileSync(p, 'utf8'));
+  assert.ok(served.length > 0);
+  served.forEach((s) => {
+    assert.equal(s.target.sha256_cert_fingerprints.length, 1);
+    const fp = s.target.sha256_cert_fingerprints[0];
+    assert.ok(fp && fp.length > 0, s.target.package_name + ': empty fingerprint in the served file');
+    assert.equal(fp, byPackage.get(s.target.package_name),
+      s.target.package_name + ': served fingerprint is not the configured one — invented or stale');
+  });
   const th = cfg.apps.find((a) => a.app === 'trainerhub');
   assert.ok(th, 'trainerhub entry must exist in the config');
   assert.equal(th.packageName, 'com.swissystem.trainerhub');
-  assert.equal(th.sha256Fingerprint, '', 'fingerprint stays empty until the real one exists');
 });
 
 test('malformed configs fail: bad fingerprint, bad package, duplicate package', () => {
@@ -60,23 +71,32 @@ test('an entry with an empty fingerprint is pending: excluded, never emitted', (
   assert.equal(statements[0].target.package_name, 'com.example.ready');
 });
 
-test('the shipped config holds exactly the decided apps, all pending, and builds zero statements', () => {
+test('the shipped config holds exactly the live apps, all complete, and builds twelve statements', () => {
   const cfg = JSON.parse(fs.readFileSync(path.join(root, 'apps', 'assetlinks.config.json'), 'utf8'));
   assert.deepEqual(cfg.apps.map((a) => [a.app, a.packageName]), [
-    ['trainerhub', 'com.swissystem.trainerhub'],
+    ['albumscan', 'com.swissystem.albumscan'],
+    ['concertboard', 'com.swissystem.concertboard'],
+    ['ecoexchange', 'com.swissystem.ecoexchange'],
+    ['kinectlearn', 'com.swissystem.kinectlearn'],
     ['melodymath', 'com.swissystem.melodymath'],
-    ['shiramiram', 'com.swissystem.shiramiram'],
+    ['partymatcher', 'com.swissystem.partymatcher'],
+    ['peered', 'com.swissystem.peered'],
+    ['reservistgapguide', 'com.swissystem.reservistgapguide'],
     ['scoutai', 'com.swissystem.scoutai'],
-    ['parkwiz', 'com.swissystem.parkwiz']
+    ['shiramiram', 'com.swissystem.shiramiram'],
+    ['studentjobs', 'com.swissystem.studentjobs'],
+    ['trainerhub', 'com.swissystem.trainerhub']
   ]);
-  // The config itself is valid — it parses and validates; what keeps the
-  // gate red is only that no real fingerprint exists yet. All five
-  // package names are the owner's (the shiramiram and scoutai names were
-  // approved on 2026-12-31; parkwiz follows the same com.swissystem.*
-  // convention, proposed in his wave-2 instruction that day).
+  // Synced with the served file on 2027-01-02: the config had lagged
+  // behind reality (five entries, all pending, while the served file
+  // already carried twelve live packages). All twelve entries are
+  // complete, so nothing is pending and the gate can be green. An app
+  // joins this config only when its real fingerprint exists — parkwiz,
+  // whose package is decided but which has no AAB or fingerprint yet,
+  // is therefore not here; it returns when the real value exists.
   const { statements, pending } = buildStatements(cfg.apps);
-  assert.deepEqual(statements, []);
-  assert.deepEqual(pending, ['trainerhub', 'melodymath', 'shiramiram', 'scoutai', 'parkwiz']);
+  assert.equal(statements.length, 12);
+  assert.deepEqual(pending, []);
 });
 
 test('env source: ASSETLINKS_APPS_JSON overrides the config file', () => {
